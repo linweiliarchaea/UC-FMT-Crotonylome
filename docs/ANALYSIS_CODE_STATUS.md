@@ -1,18 +1,14 @@
-# Analysis code provenance and status
+# Validation status
 
-| Component | Provenance | Status |
-|---|---|---|
-| Longitudinal metaproteome/Kcr statistics | Recovered R script uploaded by the author; cross-checked against current manuscript Methods | Manuscript-reproduction draft; requires execution against authorized data |
-| Input validation | Newly organized utility | Structural checks only; not biological validation |
-| Kcr parent-protein normalization | Manuscript Methods and reviewer-response notes | Formula implementation pending confirmation of source fields and processing order |
-| Peptide/protein/taxon mapping | Reviewer comments and Methods | Audit specification; actual mapping requires search outputs and FASTA files |
+The original submission scripts are retained for provenance. [08_Revision](../02_Analysis_Code/08_Revision/) is the current analysis entry point.
 
-## Confirmed manuscript details represented in the script
+| Component | Validation boundary |
+|---|---|
+| Figure 1 | Recomputed detection counts and paired tests from the study matrices. The test table matched the revised export. |
+| Figures 2–4 | Ran with the three study limma exports. Checked BH values, Fig. 2 and 4 counts, and Fig. 3 panel IDs, selected visits, effects and P values. |
+| Rendering | All four preview PNGs matched the revised figure previews byte for byte in the test environment. Fonts and library versions can affect rendering elsewhere. |
+| refit.R | Independent reconstruction tested with synthetic quantitative values and missing measurements under R 4.5.0 and limma 3.62.2. The study report specifies limma 3.64.3. Numerical equivalence to the original fitting code has not been established. |
+| Supplementary tables | The guide maps S1–S5 to statistical exports. This repository does not regenerate the formatted Excel workbooks. |
+| Search and normalization | Protocol documentation only. Upstream search files and protein-group assignments are needed to verify the original site denominators. |
 
-- Study cohort: 23 patients; 87 stool samples across baseline, week 1, week 8, and week 12.
-- Response groups: 13 responders and 10 non-responders.
-- Between-group comparisons at each time point: Mann–Whitney U/Wilcoxon rank-sum test; Benjamini–Hochberg correction; FDR < 0.05 and absolute fold change >= 1.5.
-- Within-group baseline vs week 12 comparisons: the current manuscript also states Mann–Whitney U followed by BH correction and the same thresholds. The script preserves that stated method. A paired sensitivity analysis is retained separately because the cohort is longitudinal.
-- Signature classes: baseline-altered and treatment-emergent, according to the manuscript definitions.
-
-The code has not yet been run against the restricted NODE matrices in this environment. No claim of full numerical reproduction is made.
+The figure workflow depends on authorized inputs. It does not perform raw spectral searches. Fixed study annotations and panel layouts are intended for this revision only.

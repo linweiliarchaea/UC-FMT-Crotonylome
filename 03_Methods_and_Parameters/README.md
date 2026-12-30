@@ -1,15 +1,11 @@
-# Methods and search parameters
+# Methods and parameters
 
-This directory records parameters explicitly stated in the manuscript and flags details requiring confirmation from original instrument/search records.
+## Identification
 
-## Manuscript-reported details
+The laboratory describes PRIDE Cluster, preliminary X! Tandem v2017.02.01 searching against UHGP-90 and reduced microbial search databases for proteins (262,492 entries) and Kcr (126,504 entries). The searches included UniProt human proteins (20,429 entries, accessed 20 December 2023). The initial catalogue primarily covers gut prokaryotes. Unipept v2.2.1 assigns shared peptides at the lowest common ancestor. A reported accession alone cannot prove species specificity.
 
-- MaxQuant v1.6.15.0.
-- X! Tandem version 2017.02.01 for preliminary searching.
-- Trypsin/P specificity; up to four missed cleavages.
-- Human UniProt reference proteome: 20,429 entries, accessed 20 December 2023.
-- Integrated microbial protein sequence databases: 262,492 entries for metaproteome and 126,504 entries for meta-crotonylome.
-- Target-decoy identification FDR: 1% for proteins and peptides.
-- Kcr quantified using raw modified-peptide spectral intensity and normalized to corresponding protein abundance.
+MaxQuant v1.6.15.0 used Trypsin/P with up to four missed cleavages. Reported Kcr settings include variable lysine crotonylation, fixed cysteine carbamidomethylation, at least seven residues, up to five variable modifications and 20 ppm precursor and fragment tolerances. Protein and peptide–spectrum match FDR thresholds were 1%. The separate site localization threshold was probability >0.75. These are laboratory-reported settings. The original search files are needed for a full audit.
 
-Exact parameter files, FASTA checksums, database provenance, and implementation details must be populated from the archived search records. Do not infer missing settings from software defaults.
+## Differential abundance
+
+See [normalization](../02_Analysis_Code/04_Protein_Normalization/) and [model fitting](../02_Analysis_Code/08_Revision/). Differential BH-adjusted P values concern changes in abundance. They are distinct from identification q values, posterior error probabilities and localization probabilities.

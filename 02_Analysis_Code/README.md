@@ -1,16 +1,18 @@
+> Historical material from the original submission. For the revised figures and statistics, use the [revision workflow](08_Revision/).
+
 # Analysis code
 
 This directory separates (i) analyses explicitly described in the manuscript, (ii) input/QC utilities, and (iii) reviewer-requested validation analyses.
 
 ## Important status labels
 
-- `manuscript_reproduction`: implements the statistical tests stated in the current manuscript.
+- `manuscript_reproduction`: implements the statistical tests stated in the original manuscript.
 - `reviewer_validation`: additional checks/plots requested during peer review; not automatically part of the original analysis.
 - `template_pending_confirmation`: intentionally does not calculate a biological result until the original data fields, matching rules, and normalization formula are confirmed.
 
 Do not describe a template as a reproduced analysis. No patient-level data, raw mass-spectrometry files, abundance matrices, restricted NODE files, or credentials belong in this public repository.
 
-## Current manuscript statistical methods captured in code
+## Original manuscript statistical methods captured in code
 
 1. Responder vs non-responder at each time point: two-sided Wilcoxon rank-sum/Mann–Whitney test, Benjamini–Hochberg adjustment within each time point, FDR < 0.05 and absolute log2 fold change >= log2(1.5).
 2. Baseline vs week 12 within each response group: the manuscript currently states Mann–Whitney U followed by BH correction and the same fold-change/FDR criteria. The existing script preserves this as the manuscript-reproduction analysis. Because observations come from repeated patients, a paired sensitivity analysis is also retained separately; do not silently replace the published test without checking the authors' original analysis records and revising Methods accordingly.

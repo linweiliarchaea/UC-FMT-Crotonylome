@@ -1,18 +1,11 @@
-# Data availability
+# Data access
 
-## Primary archive
+Open [NODE project OEP00006925](https://www.biosino.org/node/project/detail/OEP00006925) and [analysis OEZ00021868](https://www.biosino.org/node/analysis/detail/OEZ00021868).
 
-- Repository: National Omics Data Encyclopedia (NODE)
-- Project accession: **OEP00006925**
-- Related analysis accession referenced in the study materials: **OEZ00021868**
+| Resource | Identifier or crosswalk |
+|---|---|
+| Protein abundance matrix | OED01306630 |
+| Kcr abundance matrix | OED01306629 |
+| Unenriched and Kcr-enriched LC–MS/MS acquisitions | Match the filenames in manuscript Table S2 to the project records |
 
-## Data categories to locate in NODE
-
-1. Raw LC-MS/MS files for metaproteomic profiling.
-2. Raw LC-MS/MS files for Kcr-enriched profiling.
-3. Protein abundance matrix.
-4. Kcr abundance matrix.
-5. Protein and peptide identification/quantification outputs (to be added to the NODE project as planned).
-6. Search FASTA databases and search parameter files (to be added to the NODE project as planned).
-
-The detailed file-level inventory will be updated after the planned identification-output and database files have been deposited and NODE assigns their final file identifiers. Restricted data are not mirrored in this repository.
+For restricted files, request access through NODE from the data provider. The analysis requires authorized sample mapping and contrast exports. Ask the corresponding author for any missing inputs, including the original statistical exports, search parameters, identification files and FASTA records. File listings alone do not confirm download access. This repository does not mirror the data or guarantee that every intermediate file has been deposited.

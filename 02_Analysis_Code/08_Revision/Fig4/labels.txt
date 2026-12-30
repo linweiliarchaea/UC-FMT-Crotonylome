@@ -1,0 +1,19 @@
+Q99895_K151|CTRC · Chymotrypsin C|.025|.82
+P0DOX7_K149|Ig κ light chain|.35|.90
+MH0193_GL0094265|PckA · ATP-PEPCK|.02|.69
+O2.UC55-0_GL0098417|FrlB · Deglycase|.03|.86
+MH0447_GL0049172|AtoB · Acetyl-CoA acetyltransferase|.34|.94
+MH0316_GL0192355|LacZ · β-Galactosidase|.64|.78
+MH0251_GL0179091|FucA · Aldolase|.714|.63
+MH0422_GL0130076|Rubrerythrin family|.63|.08
+MH0193_GL0084818|MetG · Met-tRNA synthetase|.07|.085
+MH0193_GL0184401|Pgi · Glucose-6-P isomerase|.025|.215
+MH0374_GL0017963|UxaC · Isomerase|.015|.35
+P12429|ANXA3 · Annexin A3|.016|.68
+P01024|Complement C3|.02|.32
+P28799|GRN · Progranulin|.24|.135
+P0DOX8|Ig λ1 light chain|.035|.895
+P00558|PGK1 · Phosphoglycerate kinase|.35|.94
+P63316|TNNC1 · Troponin C|.59|.78
+Q8WWA0|ITLN1 · Intelectin-1|.66|.275
+Q8WWU7|ITLN2 · Intelectin-2|.53|.08

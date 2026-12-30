@@ -1,28 +1,17 @@
-# Kcr-to-parent-protein normalization: implementation status
+# Parent-protein normalization of Kcr sites
 
-## What the manuscript currently reports
+PTM BIO reports feature-wise mean scaling. For each specimen j, the protein measurement is iBAQ from MaxQuant proteinGroups.txt and the site measurement is Intensity from Crotonyl (K)Sites.txt. Each arithmetic mean uses valid measurements of that feature across specimens.
 
-- Kcr peptide abundance was quantified from raw modified-peptide spectral intensity.
-- Raw Kcr intensities were mean-centered across samples.
-- The modified-peptide abundance was then normalized to the corresponding parent-protein abundance when a matched protein measurement was available.
-- The metaproteome protein abundance workflow is described separately as iBAQ-based, followed by mean-centering across samples and normalization using the median of peptide-level relative intensities to account for sample loading.
+```text
+P_rel(i,j) = iBAQ(i,j) / mean_valid(iBAQ(i,*))
+K_rel(s,j) = Intensity(s,j) / mean_valid(Intensity(s,*))
+K_norm(s,j) = K_rel(s,j) / P_rel(i,j)
+```
 
-## Why the final formula is not hard-coded yet
+Here i is the parent of site s in the matched unenriched acquisition. The protocol requires both values in the same sample. Missing measurements yield NA. No imputation was reported. A low denominator can increase uncertainty. Relative Kcr does not measure site occupancy.
 
-The current project materials do not establish all implementation details needed for a faithful calculation: exact MaxQuant intensity field(s), whether centering was performed on raw or log-transformed values, exact definition of the parent-protein abundance denominator, accession/protein-group mapping, treatment of shared peptides, missing parent proteins, low-intensity denominators, and imputation policy.
+The revision uses the supplied corrected values once. Only positive measurements enter log2 models. Do not divide the delivered Kcr matrix by protein abundance again.
 
-A previous draft used `Kcr abundance / protein abundance`. That is only a provisional ratio and must not be treated as the confirmed manuscript formula. In particular, mean-centered values can be zero or negative and must not be used as a direct denominator.
+## Independent check
 
-## Required input mapping before implementation
-
-Prepare a local (not public) mapping table with columns:
-
-- `KcrFeatureID`: unique modified peptide/site feature identifier
-- `ModifiedSequence`: exact modified peptide sequence
-- `ParentProteinID`: accession or protein-group identifier used in the protein matrix
-- `KcrIntensityField`: original intensity field and source file
-- `ProteinAbundanceField`: original protein abundance field and source file
-- `SampleID`: matched biological sample identifier
-- `MappingStatus`: unique / shared / ambiguous / unresolved
-
-Then document the original transformation order and missing-value rules from the analysis records. Only after this is confirmed should the calculation be implemented and tested against the reported figures/tables.
+Exact accession matching against the exported protein matrix did not recover a positive parent measurement for every positive site value. This check cannot reconstruct protein grouping, pre-export filtering or the original divisor. Reconciliation requires upstream mapping and quantification records. The code here does not infer missing parents.

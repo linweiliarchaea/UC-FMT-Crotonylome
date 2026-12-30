@@ -1,3 +1,5 @@
+> Historical material from the original submission. For the revised figures and statistics, use the [revision workflow](../08_Revision/).
+
 # Peptide/protein/taxon mapping audit
 
 This module is reserved for reviewer-requested audit of peptide-to-protein and protein-to-taxon assignments, including shared peptide handling and lowest-common-ancestor (LCA) reporting.

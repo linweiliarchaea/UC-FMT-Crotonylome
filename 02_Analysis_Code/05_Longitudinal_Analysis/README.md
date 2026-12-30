@@ -1,6 +1,8 @@
+> Historical material from the original submission. For the revised figures and statistics, use the [revision workflow](../08_Revision/).
+
 # Longitudinal analysis
 
-`longitudinal_metaproteome_Kcr_analysis.R` is the recovered manuscript-analysis script. It implements the comparisons and thresholds stated in the current manuscript and includes a paired Baseline–Week12 sensitivity analysis.
+`longitudinal_metaproteome_Kcr_analysis.R` is the recovered manuscript-analysis script. It implements the comparisons and thresholds stated in the original manuscript and includes a paired Baseline–Week12 sensitivity analysis.
 
 Input files are expected locally under `data/`:
 
